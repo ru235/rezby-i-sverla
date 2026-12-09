@@ -12,9 +12,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
@@ -23,12 +23,10 @@ jobs:
         with:
           gradle-version: '8.11.1'
 
-      - uses: android-actions/setup-android@v3
-
       - name: Install Android SDK packages
         run: |
+          sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
           yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
       - name: Build debug APK
         run: gradle assembleDebug --no-daemon --stacktrace
@@ -48,5 +46,5 @@ jobs:
           body: |
             Автоматическая сборка debug APK из коммита ${{ github.sha }}.
 
-            Скачать: `app-debug.apk` ниже.
+            Скачайте `app-debug.apk` в разделе Assets ниже.
           files: app/build/outputs/apk/debug/app-debug.apk
