@@ -7,6 +7,15 @@
 - ориентировочные отверстия с зазором под болты M3–M30;
 - поиск и избранное (локальное хранилище приложения).
 
+## Скачать APK
+Прямая ссылка на последнюю сборку:
+
+**https://github.com/ru235/rezby-i-sverla/releases/latest/download/app-debug.apk**
+
+Все сборки: [Releases](https://github.com/ru235/rezby-i-sverla/releases).
+
+APK подписан debug-ключом. При установке Android попросит разрешить установку из неизвестных источников — это нормально для сборки не из Google Play.
+
 ## Сборка APK
 Требуются JDK 17, Android SDK Platform 35, Build Tools 35 и Gradle 8.9+.
 В корне проекта выполните:
@@ -15,7 +24,14 @@ gradle assembleDebug
 ```
 APK появится в `app/build/outputs/apk/debug/app-debug.apk`.
 
-Можно также загрузить проект в GitHub и запустить workflow **Build Android APK** во вкладке Actions. Готовый `app-debug.apk` будет доступен как артефакт сборки.
+Каждый push в `main` запускает workflow **Build Android APK**: он собирает APK, кладёт его в артефакты Actions и автоматически публикует в Releases. Сборку также можно запустить вручную во вкладке Actions (`workflow_dispatch`).
+
+## Структура
+- `app/src/main/assets/index.html` — весь интерфейс и справочные таблицы;
+- `app/src/main/java/ru/workshop/rezba/MainActivity.java` — WebView-обёртка;
+- `.github/workflows/android.yml` — CI-сборка и публикация APK.
+
+minSdk 23 (Android 6.0), targetSdk 35.
 
 ## Важно о точности
 Значения сверл под метрическую резьбу рассчитаны по приближённой формуле D−P; для отдельных сочетаний могут применяться стандартные предпочтительные диаметры сверл. Дюймовые сверла даны как ориентиры. Таблица отверстий с зазором — справочная, а не производственный допуск. Перед изготовлением ответственных деталей сверяйтесь с ISO/ГОСТ/ASME, классом допуска, материалом и рекомендациями производителя метчика.
