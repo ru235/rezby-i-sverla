@@ -41,23 +41,34 @@ jobs:
           yes | sdkmanager --licenses > /dev/null || true
           sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
-      - name: Build debug APK
-        run: gradle assembleDebug --no-daemon --stacktrace
+      - name: Build debug APKs (v1 and v2)
+        run: gradle :app:assembleDebug :appv2:assembleDebug --no-daemon --stacktrace
 
-      - name: Upload APK artifact
+      - name: Collect APKs
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/debug/app-debug.apk dist/app-debug.apk
+          cp v2/app/build/outputs/apk/debug/appv2-debug.apk dist/app-v2-debug.apk
+          ls -lh dist
+
+      - name: Upload APK artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: rezby-sverla-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: rezby-sverla-apks
+          path: dist/*.apk
 
-      - name: Publish APK to Releases
+      - name: Publish APKs to Releases
         if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
           name: Резьбы и сверла — сборка ${{ github.run_number }}
           body: |
-            Автоматическая сборка debug APK из коммита ${{ github.sha }}.
+            Автоматическая сборка из коммита ${{ github.sha }}.
 
-            Скачайте `app-debug.apk` в разделе Assets ниже.
-          files: app/build/outputs/apk/debug/app-debug.apk
+            - `app-debug.apk` — версия 1.0 (базовый справочник)
+            - `app-v2-debug.apk` — версия 2.0 «Резьбы PRO» (трубные резьбы, калькулятор, темы)
+
+            Обе сборки подписаны debug-ключом. Версии имеют один package (`ru.workshop.rezba`),
+            поэтому установка v2 заменит v1 (это штатное обновление).
+          files: dist/*.apk
