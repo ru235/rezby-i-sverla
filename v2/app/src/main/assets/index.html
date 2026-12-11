@@ -43,21 +43,43 @@ tr:last-child td{border-bottom:0}tbody tr{cursor:pointer}tbody tr:active{backgro
 .empty{text-align:center;padding:20px;color:var(--muted)}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:20px 4px}
 .hidden{display:none!important}
+button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+nav button,.chip,button.secondary,button.primary{min-height:40px}
+tbody tr:hover{background:var(--accent2)}
+.catbadge{display:inline-block;background:var(--accent2);color:var(--accent);border-radius:999px;padding:2px 9px;font-size:11px;font-weight:700;margin-bottom:7px}
+.readbadge{display:inline-block;background:var(--warn);border-radius:999px;padding:2px 9px;font-size:11px;font-weight:700;margin-left:5px}
+.tile:hover{border-color:var(--accent)}
+.bar{height:11px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .35s}
+details{border:1px solid var(--line);border-radius:11px;padding:11px 13px;margin:9px 0;background:var(--surface2)}details summary{font-weight:750;cursor:pointer;min-height:28px}details p,details li{font-size:14px}details ul{margin:6px 0;padding-left:19px}
+.artbody table{min-width:420px}
+.checkitem{display:flex;gap:11px;align-items:flex-start;padding:11px 4px;border-bottom:1px solid var(--line);cursor:pointer}.checkitem:last-child{border-bottom:0}.checkitem input{flex:0 0 auto;width:21px;height:21px;margin-top:1px;accent-color:var(--accent)}.checkitem.done span{text-decoration:line-through;color:var(--muted)}
+.opt{display:block;width:100%;text-align:left;margin:7px 0;background:var(--surface2);color:var(--ink);border:1px solid var(--line);border-radius:11px;padding:12px 13px;font-size:14px;font-weight:600;min-height:44px}.opt:hover{border-color:var(--accent)}.opt.correct{background:#dcefe2;border-color:#3a8a55;color:#14532d}.opt.wrong{background:#fbe3e3;border-color:#c04545;color:#7a1f1f}.opt:disabled{cursor:default;opacity:.92}
+.expl{border-left:4px solid var(--accent);background:var(--accent2);border-radius:0 11px 11px 0;padding:11px 13px;margin-top:11px;font-size:13px}
+.codewrap{background:#122331;border-radius:13px;padding:10px;overflow:auto;margin-top:11px}.codewrap.dark{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.codeline{display:block;width:100%;text-align:left;background:none;border:0;border-radius:7px;color:#d9f2f5;font:13px/1.5 ui-monospace,Consolas,monospace;padding:6px 9px;white-space:pre}.codeline:hover{background:#ffffff14}.codeline.selected{background:var(--accent);color:white}.codeline .cm{color:#8fd0d8}
+.meter{letter-spacing:2px;color:var(--accent);font-size:15px}.meter .off{color:var(--line)}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:4px 12px;font-size:13px;margin:9px 0}.kv dt{color:var(--muted);font-weight:650}.kv dd{margin:0}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;background:#172635;color:white;padding:11px 17px;border-radius:999px;font-size:13px;font-weight:700;z-index:50;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.ruleslist li{margin-bottom:8px}.scorebig{font-size:26px;font-weight:800;color:var(--accent)}
 @media(min-width:650px){.stats{grid-template-columns:repeat(4,1fr)}.cardgrid{grid-template-columns:repeat(4,1fr)}}
 </style></head>
 <body>
 <header><div class="top"><div class="brand"><div class="logo">⚙️</div><div><h1>РЕЗЬБЫ PRO</h1><p>ГОСТ · ISO · DIN · UNC · UNF · BSP · NPT</p></div></div><button id="theme" title="Сменить тему">☾</button></div></header>
 <nav id="nav">
-<button class="active" data-view="home">Главная</button><button data-view="catalog">Каталог</button><button data-view="calculator">Калькулятор</button><button data-view="pipe">Трубная</button><button data-view="clearance">Отверстия</button><button data-view="favorites">Избранное</button><button data-view="standards">Стандарты</button>
+<button class="active" data-view="home">Главная</button><button data-view="catalog">Каталог</button><button data-view="calculator">Калькулятор</button><button data-view="pipe">Трубная</button><button data-view="clearance">Отверстия</button><button data-view="articles">Статьи</button><button data-view="metals">Металлы</button><button data-view="rules">Правила и тест</button><button data-view="cnc">ЧПУ</button><button data-view="favorites">Избранное</button><button data-view="standards">Стандарты</button>
 </nav>
 <main>
 <section id="home" class="view active">
-<div class="hero"><h2>Справочник механика</h2><div class="muted small">Быстрый подбор сверла, параметров резьбы и отверстий под крепёж.</div></div>
+<div class="hero"><h2>Справочник механика</h2><div class="muted small">Подбор сверла и отверстий, статьи о способах нарезки, справочник металлов, правила и программы для ЧПУ. Подсказка: клавиша «/» ставит курсор в поиск.</div></div>
 <div class="cardgrid">
 <button class="tile" data-go="catalog"><strong>📚 Каталог резьб</strong><span>Метрическая и дюймовая</span></button>
 <button class="tile" data-go="calculator"><strong>🧮 Подбор сверла</strong><span>Расчёт под метчик</span></button>
 <button class="tile" data-go="pipe"><strong>🔩 Трубная резьба</strong><span>G, R, Rc, NPT</span></button>
 <button class="tile" data-go="clearance"><strong>🕳 Отверстия</strong><span>Под болты с зазором</span></button>
+<button class="tile" data-go="articles"><strong>📖 Статьи</strong><span>Способы нарезки резьб</span></button>
+<button class="tile" data-go="metals"><strong>🧱 Справочник металлов</strong><span>СОЖ, режимы, риски</span></button>
+<button class="tile" data-go="rules"><strong>✅ Правила и тест</strong><span>Чек-лист нарезания</span></button>
+<button class="tile" data-go="cnc"><strong>💻 Программы ЧПУ</strong><span>G84, G92, G76, резьбофреза</span></button>
 </div>
 <div class="panel"><h2>Быстрый поиск</h2><input id="quickSearch" class="search" placeholder="Например: M10×1.5, 1/4-20, G1/2"><div id="quickResults" class="small muted" style="margin-top:9px">Введите обозначение резьбы.</div></div>
 <div class="panel"><h2>Популярные размеры</h2><div class="actions"><button class="chip" data-query="M6">M6</button><button class="chip" data-query="M8">M8</button><button class="chip" data-query="M10">M10</button><button class="chip" data-query="M12">M12</button><button class="chip" data-query="1/4-20">1/4-20 UNC</button><button class="chip" data-query="G1/2">G1/2</button></div></div>
@@ -115,6 +137,81 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px 4px}
 <h3>Трапецеидальная</h3><p><b>DIN 103 / ISO 2901–2904</b> — метрическая трапецеидальная резьба Tr. В этой версии приведён перечень стандартов; таблица размеров может быть расширена отдельно.</p>
 <div class="note">Стандарты защищены авторским правом и могут пересматриваться. Справочник содержит краткие обозначения и вычисляемые/типовые данные, а не полные официальные тексты стандартов.</div>
 </div></section>
+<section id="articles" class="view">
+<div class="hero"><h2>Статьи о нарезке резьб</h2><div class="muted small">Способы нарезания и накатывания, практика ручной и ЧПУ-обработки, разбор типичного брака. Нажмите карточку — статья откроется ниже, прочитанные отмечаются.</div>
+<div class="bar" aria-hidden="true"><i id="artProg"></i></div><div class="small muted" id="artProgTxt">Ни одна статья ещё не открыта.</div></div>
+<div class="panel">
+<input id="artSearch" class="search" placeholder="Поиск по статьям: накатывание, метчик, нержавейка…">
+<div class="tabs2" id="artCats"></div>
+<div id="artList" class="cardgrid" style="margin-top:9px"></div>
+</div>
+<div id="artReader" class="panel hidden">
+<div class="row" style="justify-content:space-between;align-items:flex-start"><div><span class="catbadge" id="artReaderCat"></span><h2 id="artReaderTitle" style="margin-top:4px"></h2><div class="muted small" id="artReaderMeta"></div></div><button class="secondary" id="artClose">✕ Закрыть</button></div>
+<div id="artContent" class="artbody"></div>
+<div class="actions"><button class="primary" data-go="cnc">💻 Открыть генератор программ ЧПУ</button><button class="secondary" data-go="metals">🧱 Подобрать материал и СОЖ</button></div>
+</div>
+</section>
+<section id="metals" class="view">
+<div class="hero"><h2>Справочник металлов</h2><div class="muted small">Обрабатываемость, ориентировочные скорости нарезания метчиком (HSS), выбор СОЖ и типичные проблемы по материалам. Нажмите карточку и укажите свою резьбу — сверло пересчитается в калькуляторе.</div></div>
+<div class="panel">
+<div class="row"><div class="field grow"><label>Группа материала</label><select id="metalGroup"></select></div><div class="field grow"><label>Поиск</label><input id="metalSearch" placeholder="Например: нержавейка, титан, латунь…"></div></div>
+<div id="metalList" class="cardgrid" style="margin-top:12px"></div>
+<div class="note">Скорости — ориентиры для нарезания метчиками HSS/R6М5 из справочной практики; для твёрдосплавного инструмента и резьбофрез они иные. Проверяйте каталог производителя инструмента и стойки.</div>
+</div>
+<div id="metalDetail" class="panel hidden"></div>
+</section>
+<section id="rules" class="view">
+<div class="hero"><h2>Основные правила нарезки резьб</h2><div class="muted small">Интерактивный чек-лист рабочего места: отмечайте пункты — прогресс и отметки сохраняются на устройстве.</div></div>
+<div class="panel">
+<div class="row" style="justify-content:space-between"><h3 style="margin:0">Чек-лист перед и во время нарезания</h3><button class="secondary" id="rulesReset">Сбросить отметки</button></div>
+<div class="bar"><i id="rulesBar"></i></div><div class="small muted" id="rulesProg"></div>
+<div id="rulesList"></div>
+</div>
+<div class="panel"><h2>Восемь правил, которые спасают резьбу</h2>
+<ol class="ruleslist">
+<li><b>Сначала материал и отверстие.</b> Диаметр сверла под метчик — по формуле D−P и таблице инструмента под ваш материал, а не «на глаз». Слишком маленькое отверстие резко растит крутящий момент и ломает метчик.</li>
+<li><b>Фаска на входе обязательна.</b> 45° на отверстии и на стержне: первые витки заходят ровно и не мнутся.</li>
+<li><b>Заход — по оси.</b> Первые обороты метчика/плашки выравнивают инструмент. Перекос на входе потом не исправить.</li>
+<li><b>Смазка по материалу.</b> СОЖ уменьшает трение и уводит тепло; сухая сталь и нержавейка «садятся» на метчик за несколько витков.</li>
+<li><b>Ломайте стружку реверсом.</b> Пол-оборота назад после 1–2 оборотов вперёд — стружка выходит из канавок вместо того, чтобы паковаться.</li>
+<li><b>Тяжело идёт — стоп.</b> Выкрутите инструмент, очистите канавки, проверьте диаметр и СОЖ. Усилие на воротке метчик не выдерживает.</li>
+<li><b>Глубина с запасом.</b> В глухом отверстии полезная резьба заканчивается раньше дна: нужны заходная часть метчика и место для стружки.</li>
+<li><b>Контроль без усилия.</b> Пробка или заведомо исправный болт/гайка должны проходить свободно. Тугая «с натягом» посадка — сигнал проверить шаг и диаметр, а не докручивать.</li>
+</ol></div>
+<div class="panel"><h2>Проверь себя: мини-тест</h2><div id="quizBox"></div></div>
+</section>
+<section id="cnc" class="view">
+<div class="hero"><h2>Типичные программы ЧПУ для резьб</h2><div class="muted small">Генератор типовых схем: жёсткое нарезание (G84), резьбофрезерование G2/G3 и токарные циклы G92/G76. Меняйте параметры — программа перестраивается; нажимайте на строки, чтобы увидеть пояснение, и копируйте готовый текст.</div></div>
+<div class="panel"><h2>Генератор программы</h2>
+<div class="row">
+<div class="field"><label>Тип обработки</label><select id="cncType"><option value="tap">Метчик, G84 (Fanuc/Haas, внутренняя)</option><option value="mill">Резьбофреза, G2/G3 (внутренняя)</option><option value="g92">Токарная, G92 (наружная, Fanuc)</option><option value="g76">Токарная, G76 (наружная, Fanuc)</option></select></div>
+<div class="field"><label>Материал (подсказка по оборотам)</label><select id="cncMat"><option value="0">Вручную — не подсказывать</option></select></div>
+</div>
+<div class="row" style="margin-top:10px">
+<div class="field"><label>Номинальный Ø резьбы D, мм</label><input id="cncD" type="number" step="0.1" value="10"></div>
+<div class="field"><label>Шаг P, мм</label><input id="cncP" type="number" step="0.05" value="1.5"></div>
+<div class="field"><label>Глубина резьбы, мм</label><input id="cncDepth" type="number" step="0.5" value="20"></div>
+<div class="field" id="cncToolWrap" hidden><label>Ø резьбофрезы, мм</label><input id="cncToolD" type="number" step="0.5" value="8"></div>
+<div class="field"><label>Обороты шпинделя S, об/мин</label><input id="cncRpm" type="number" step="10" value="318"></div>
+<div class="field" id="cncRWrap"><label>Плоскость R (подвод), мм</label><input id="cncR" type="number" step="0.5" value="3"></div>
+</div>
+<div class="small muted" id="cncHint" style="margin-top:8px"></div>
+<div class="actions"><button class="primary" id="cncCopy">⧉ Копировать программу</button><button class="secondary" id="cncDownload">Скачать .nc</button></div>
+<div class="codewrap dark" id="cncCode" aria-label="Программа ЧПУ построчно с пояснениями"></div>
+<div class="expl" id="cncExpl">Нажмите любую строку программы выше — здесь появится, что она делает, и на что обратить внимание.</div>
+<div class="note" id="cncNote"></div>
+</div>
+<div class="panel"><h2>Циклы по стойкам: шпаргалка</h2>
+<div class="tablewrap"><table><thead><tr><th>Стойка / инструмент</th><th>Код</th><th>Что делает</th><th>Ключевой параметр</th></tr></thead><tbody>
+<tr><td class="size">Fanuc, фрезерная</td><td>G84</td><td>Жёсткое нарезание метчиком с синхронизацией шпинделя</td><td>F = шаг × обороты</td></tr>
+<tr><td class="size">Fanuc, токарная</td><td>G32 / G92 / G76</td><td>Один проход / резьбовой цикл / многопроходная резьба</td><td>F = шаг (подача на оборот)</td></tr>
+<tr><td class="size">Haas</td><td>G84, G76</td><td>Нарезание метчиком (фрезерная) и многопроходная токарная резьба</td><td>F = шаг, реверс в G84 автоматический</td></tr>
+<tr><td class="size">Siemens</td><td>G33, CYCLE97</td><td>Нарезание резьбы на токарном; параметрический цикл резьбы</td><td>Шаг задаётся в цикле, вход/выход — по параметрам</td></tr>
+<tr><td class="size">Резьбофреза, любая стойка</td><td>G2 / G3</td><td>Винтовая интерполяция одной фрезой — разные диаметры и левые/правые резьбы</td><td>Подача вниз за оборот = шагу; помогает CAM</td></tr>
+</tbody></table></div>
+<div class="note">Один и тот же G-код у разных стоек и моделей может означать разное. Перед первым запуском сверяйтесь с руководством именно вашей стойки и прогоняйте программу на холостом ходу/в графике.</div>
+</div>
+</section>
 <footer>РЕЗЬБЫ PRO · справочные инженерные данные · офлайн-режим</footer>
 </main>
 <script>
@@ -153,6 +250,188 @@ function renderClear(){let size=Number($("boltSize").value),row=clearances.find(
 $("boltSize").innerHTML=clearances.map(x=>`<option value="${x[0]}" ${x[0]===6?"selected":""}>M${x[0]}</option>`).join("");$("boltSize").addEventListener("change",renderClear);$("fit").addEventListener("change",renderClear);
 function renderFav(){let rows=allThreads().filter(t=>isFav(t));$("favList").innerHTML=rows.length?`<div class="tablewrap"><table><thead><tr><th>Резьба</th><th>Стандарт</th><th>Сверло, мм</th><th>★</th></tr></thead><tbody>${rows.map(t=>`<tr data-detail="${t.id}"><td class="size">${t.name}</td><td>${t.std}</td><td>${n(t.drill)}</td><td>${star(t)}</td></tr>`).join("")}</tbody></table></div>`:'<div class="empty">Избранное пока пустое. Нажмите ☆ рядом с нужным размером.</div>'}
 $("theme").addEventListener("click",()=>{let dark=document.documentElement.dataset.theme!=="dark";document.documentElement.dataset.theme=dark?"dark":"light";$("theme").textContent=dark?"☀":"☾";localStorage.setItem("rezbaTheme",dark?"dark":"light")});
+/* === Новое в 2.1: статьи, металлы, правила, тест, ЧПУ === */
+let toastTimer=null;function toast(msg){let t=$("toast");if(!t){t=document.createElement("div");t.id="toast";document.body.appendChild(t)}$("toast").textContent=msg;$("toast").style.display="block";clearTimeout(toastTimer);toastTimer=setTimeout(()=>{$("toast").style.display="none"},1900)}
+if(!document.getElementById("toast")){let t=document.createElement("div");t.id="toast";t.style.display="none";document.body.appendChild(t)}
+document.addEventListener("keydown",e=>{if(e.key==="/"&&!/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)){e.preventDefault();let v=document.querySelector(".view.active input, .view.active .search");if(v)v.focus()}if(e.key==="Escape"){let r=$("artReader");if(r&&!r.classList.contains("hidden")){r.classList.add("hidden");$("artProg").style.width="0%";$("artProgTxt").textContent="Статья закрыта. Прочитано: "+readArticles.length+" из "+ARTICLES.length+".";}}});
+let readArticles=JSON.parse(localStorage.getItem("rezbaRead")||"[]");
+const METALS=[
+{id:"st3",name:"Сталь Ст3сп, сталь 20",group:"Стали",hard:"HB 130–180",mach:5,speed:[8,16],drill:"Базовая формула D − P; отверстие не занижайте.",tap:"Машинные и ручные метчики HSS — универсальная заходная часть.",coolant:"СОЖ общего назначения; при ручном нарезании — масло.",risk:"Низкий. При сухой работе кромка греется и тупится быстрее.",tip:"Базовый материал для отработки навыка и проверки режима сверления."},
+{id:"s45",name:"Сталь 45 (улучшенная)",group:"Стали",hard:"HB 200–260",mach:4,speed:[6,12],drill:"D − P; для глухих отверстий добавляйте запас под заход метчика и стружку.",tap:"Машинный HSS с винтовой канавкой для глухих отверстий.",coolant:"СОЖ с EP-присадками, подача в зону резания.",risk:"Стружка средней длины, при пересухе — задиры на витках.",tip:"Если метчик «туго» идёт на всю глубину — сначала проверьте диаметр сверла, затем СОЖ."},
+{id:"40h",name:"Сталь 40Х, 30ХГСА",group:"Стали",hard:"HB 240–320 и выше",mach:3,speed:[4,9],drill:"D − P, ближе к верхнему размеру сортамента; тупое сверло здесь недопустимо.",tap:"Машинный HSS или HSS-E, короткий заход для глухих отверстий.",coolant:"Обильная СОЖ с EP-присадками обязательна.",risk:"Наклёп и быстрый износ; твёрдая стружка царапает профиль.",tip:"При высокой твёрдости рассмотрите накатывание только для пластичных состояний до закалки."},
+{id:"a12",name:"Автоматные стали А12, А20",group:"Стали",hard:"HB 140–200",mach:5,speed:[12,25],drill:"D − P; сера и свинец в составе дают короткую стружку.",tap:"Любой исправный машинный метчик; следите за чистотой канавок.",coolant:"Лёгкая СОЖ или масло; стружка уходит хорошо.",risk:"Низкий, но свинцовистые марки не подходят для ответственных соединений по нормам — проверяйте назначение детали.",tip:"Скорость можно поднимать выше обычной углеродистой стали примерно в полтора раза."},
+{id:"h18",name:"Нержавеющая 12Х18Н10Т (304/316)",group:"Нержавеющие",hard:"HB 160–220",mach:2,speed:[3,8],drill:"Не ниже D − P; во многих случаях нужен чуть больший диаметр, чем для обычной стали, — уточняйте по каталогу метчика под нержавейку.",tap:"Специальные метчики для нержавейки, острые кромки, притупление недопустимо.",coolant:"Обильная, с EP/HMP-присадками; перегрев резко ускоряет налипание.",risk:"Наклёп при остановках инструмента, налипание и рваная резьба при сухом ходе.",tip:"Не давайте метчику «тереться» на месте: либо режет с подачей, либо выходит. Паузы в середине витка вредны."},
+{id:"h13",name:"Нержавеющие 08Х13, 20Х13",group:"Нержавеющие",hard:"HB 200–300",mach:3,speed:[5,10],drill:"D − P по таблице метчика для нержавеющих сталей.",tap:"Машинный HSS-E, умеренная скорость.",coolant:"СОЖ с присадками, стабильная подача.",risk:"Меньше склонность к налипанию, чем у аустенитных, но наклёп возможен.",tip:"После термообработки режим ужесточайте по фактической твёрдости партии."},
+{id:"alu",name:"Алюминий АД31, 6061, сплавы АК",group:"Алюминий и лёгкие",hard:"HB 60–110",mach:5,speed:[12,30],drill:"D − P; мягкий материал прощает меньший момент, но не занижайте отверстие.",tap:"Метчики с полированными канавками и большим объёмом стружки; для глухих — с винтовой канавкой.",coolant:"СОЖ для алюминия (без хлора там, где есть ограничения), при ручной работе — масло/керосиновые смеси по цеховым нормам.",risk:"Налипание алюминия на кромки, длинная вязкая стружка забивает канавки.",tip:"Частый реверс и выход инструмента для очистки стружки важнее скорости."},
+{id:"cu",name:"Медь М1, МФ",group:"Медь и латунь",hard:"HB 50–90",mach:3,speed:[6,14],drill:"D − P; медь тянется, поэтому отверстие должно быть точно по размеру.",tap:"Острый машинный метчик, канавки большего объёма.",coolant:"Масло или СОЖ; сухая медь налипает и рвущаяся резьба — обычное дело.",risk:"Вязкость и налипание, длинные стружки.",tip:"Нарезайте медленно и часто освобождайте канавки обратным ходом."},
+{id:"lat",name:"Латунь Л63, ЛС59",group:"Медь и латунь",hard:"HB 90–150",mach:5,speed:[15,30],drill:"D − P; сортамент сверл свободно доступен.",tap:"Стандартный машинный метчик; свинцовистые латуни режутся легко.",coolant:"Лёгкая СОЖ или масло; часто работают и с минимальной подачей.",risk:"Низкий. Свинцовистая стружка — по цеховым правилам обращения.",tip:"Хороший материал для быстрой проверки инструмента перед ответственной деталью."},
+{id:"iron",name:"Чугун СЧ20, СЧ25",group:"Чугун",hard:"HB 170–240",mach:4,speed:[8,18],drill:"D − P; графит смазывает сам, но абразив изнашивает сверло.",tap:"Машинный метчик по чугуну; следите за износом по калибру.",coolant:"Часто насухо или воздухом; эмульсия даёт грязную пасту из графита и крошки.",risk:"Абразивный износ кромок, хрупкие витки при грубой сборке.",tip:"Твёрдость чугуна плавает отливка к отливке — проверяйте первую пробную резьбу."},
+{id:"ti",name:"Титан ВТ6 (Ti-6Al-4V)",group:"Титан и жаропрочные",hard:"HB 280–340",mach:2,speed:[2,5],drill:"По таблице метчика для титана; тупое сверло недопустимо — титан мгновенно наклёпывается.",tap:"Метчики для титана (HSS-E/карбид по каталогу), минимальная скорость, никакой работы «на сухую».",coolant:"Обильная СОЖ под давлением — обязательна, тепло отводится плохо.",risk:"Нагрев, налипание, наклёп; стружка титана при перегреве может воспламеняться — не допускайте сухого трения.",tip:"Режим резания на порядок ниже стали; выигрывает не скорость, а стабильность подачи и охлаждения."},
+{id:"tool",name:"Инструментальные стали (отожж.)",group:"Стали",hard:"HB 180–240 в отожжённом состоянии",mach:2,speed:[3,7],drill:"D − P; отверстие сверлите до термообработки, где это возможно.",tap:"Машинный метчик с запасом прочности; нарезание после закалки — отдельная операция по технологии цеха.",coolant:"СОЖ с EP-присадками, без перерывов подачи в середине резьбы.",risk:"Закалка после нарезания может повести резьбу — учитывайте припуски по техпроцессу.",tip:"Планируйте порядок операций: часто резьбу режут до закалки в отожжённом металле."}
+];
+function meterDots(n){let s="";for(let i=1;i<=5;i++)s+=`<span class="${i<=n?"":"off"}">●</span>`;return `<span class="meter">${s}</span>`}
+function renderMetalGroups(){let g=["Все группы",...new Set(METALS.map(m=>m.group))];$("metalGroup").innerHTML=g.map((x,i)=>`<option value="${i===0?"all":x}">${x}</option>`).join("")}
+function renderMetals(){let gr=$("metalGroup").value,q=norm($("metalSearch").value);let rows=METALS.filter(m=>(gr==="all"||m.group===gr)&&(!q||norm(m.name+" "+m.group+" "+m.risk+" "+m.tip).includes(q)));$("metalList").innerHTML=rows.map(m=>`<button class="tile" data-metal="${m.id}"><strong>${m.name}</strong><span class="catbadge">${m.group}</span><div style="margin:5px 0">${meterDots(m.mach)} <span class="small muted">обрабатываемость</span></div><span>Нарезание HSS: ${m.speed[0]}–${m.speed[1]} м/мин</span></button>`).join("")||'<div class="empty">Материал не найден. Попробуйте «сталь», «титан» или «латунь».</div>'}
+let currentMetal=null;
+function showMetal(m){currentMetal=m;let d=$("metalDetail");d.classList.remove("hidden");d.innerHTML=`<div class="row" style="justify-content:space-between"><h2 style="margin:0">${m.name}</h2><button class="secondary" id="metalClose">✕ Закрыть</button></div><span class="catbadge">${m.group}</span><div class="muted small">${m.hard}</div><dl class="kv"><dt>Обрабатываемость</dt><dd>${meterDots(m.mach)} <span class="muted">(${m.mach}/5: 5 — режется легко)</span></dd><dt>Скорость метчика HSS, ориентир</dt><dd><b>${m.speed[0]}–${m.speed[1]} м/мин</b></dd><dt>Сверло</dt><dd>${m.drill}</dd><dt>Инструмент</dt><dd>${m.tap}</dd><dt>СОЖ</dt><dd>${m.coolant}</dd><dt>Главный риск</dt><dd>${m.risk}</dd></dl><div class="note">${m.tip}</div><h3 style="margin-top:13px">Сверло для вашей резьбы</h3><div class="row"><div class="field"><label>Ø резьбы D, мм</label><input id="metalD" type="number" step="0.1" value="10"></div><div class="field"><label>Шаг P, мм</label><input id="metalP" type="number" step="0.05" value="1.5"></div><div class="field"><label>Оценка сверла по D − P</label><input id="metalOut" readonly value="8.5 мм"></div></div><div class="actions"><button class="primary" id="metalGoCalc">Открыть в калькуляторе</button></div><div class="note">Оценка D − P — отправная точка. Дальше сверяйтесь с рекомендацией выше для этого материала и каталогом вашего метчика.</div>`;let upd=()=>{let D=parseFloat($("metalD").value),P=parseFloat($("metalP").value);$("metalOut").value=(D>0&&P>0&&P<D)?n(D-P)+" мм":"—"};$("metalD").addEventListener("input",upd);$("metalP").addEventListener("input",upd);$("metalClose").addEventListener("click",()=>d.classList.add("hidden"));if(d.scrollIntoView)try{d.scrollIntoView({behavior:"smooth"})}catch(e){}}
+$("metalGroup").addEventListener("change",renderMetals);$("metalSearch").addEventListener("input",renderMetals);
+document.addEventListener("click",e=>{let mc=e.target.closest("[data-metal]");if(mc){let m=METALS.find(x=>x.id===mc.dataset.metal);if(m)showMetal(m);return}if(e.target.closest("#metalGoCalc")&&currentMetal){let D=$("metalD").value,P=$("metalP").value;$("calcD").value=D;$("calcP").value=P;calculate();go("calculator");toast("Калькулятор: сверло под вашу резьбу — "+$("drillResult").textContent)}});
+const ARTICLES=[
+{id:"ways",title:"Способы нарезки резьб: обзор",cat:"Способы",mins:6,sum:"Метчик, плашка, токарный резец, фреза и накатывание — чем они отличаются и когда что выбирать.",body:[
+{h:"Ручное нарезание: метчик и плашка",html:"<p>Метчик режет <b>внутреннюю</b> резьбу в отверстии, плашка — <b>наружную</b> на стержне. Это самый доступный способ: нужен только вороток, СОЖ и аккуратность на заходе.</p><ul><li>Плюсы: нет станка, подходит для единичных деталей и ремонта.</li><li>Минусы: медленно, качество целиком зависит от руки и соосности захода.</li><li>Где уместно: сквозные и неглубокие глухие резьбы малых и средних диаметров.</li></ul>"},
+{h:"Токарный станок: резец и гребёнка",html:"<p>Резец с профилем резьбы проходит вдоль вращающейся заготовки за несколько проходов, подача на оборот равна шагу. Гребёнка нарезает сразу весь профиль — быстрее, но требовательнее к станку и настройке.</p><ul><li>Плюсы: точный профиль, работа с любыми длинами и крупными диаметрами, наружные и внутренние резьбы.</li><li>Минусы: стружка, износ резца, на чистых проходах обязателен «выглаживающий» проход без изменения глубины.</li></ul>"},
+{h:"Фрезерование резьбы на ЧПУ",html:"<p>Резьбофреза движется по винтовой траектории (G2/G3), подача вниз за полный оборот равна шагу, поэтому форма резьбы получается траекторией фрезы, а не синхронизацией шпинделя.</p><ul><li>Плюсы: одна фреза — много диаметров, безопасно для глухих отверстий, нет реверса шпинделя, удобно для крупных резьб и прерывистых поверхностей.</li><li>Минусы: дорогой инструмент, нужна программа/CAM, для мелких резьб часто выгоднее метчик.</li></ul>"},
+{h:"Накатывание (накатка) без снятия стружки",html:"<p>Ролики или сегменты пластически выдавливают профиль из гладкой заготовки: металл перераспределяется, а не срезается. Стружки нет вовсе.</p><ul><li>Плюсы: наклёп упрочняет витки, высокая производительность, гладкая поверхность — поэтому так делают массовые болты.</li><li>Минусы: нужен пластичный материал и точно выдержанный диаметр заготовки; хрупкие и закалённые материалы так не катят.</li></ul>"},
+{h:"Как выбрать способ",html:"<div class='tablewrap'><table><thead><tr><th>Ситуация</th><th>Чаще выбирают</th><th>Почему</th></tr></thead><tbody><tr><td>Одна деталь, ремонт</td><td>Метчик/плашка вручную</td><td>Дешево и быстро без станка</td></tr><tr><td>Длинная наружная резьба, валы</td><td>Токарный резец/гребёнка</td><td>Точный профиль на длине</td></tr><tr><td>Крупная резьба, глухое отверстие, ЧПУ есть</td><td>Резьбофреза</td><td>Нет реверса и сломанного метчика в детали</td></tr><tr><td>Тысячи одинаковых болтов</td><td>Накатывание</td><td>Производительность и прочность витков</td></tr></tbody></table></div><p>Во всех случаях решает связка «материал + диаметр и шаг + глубина + требуемая точность», а не привычка. Развёрнутые программы для ЧПУ — во вкладке <b>ЧПУ</b> этого приложения.</p>"}
+]},
+{id:"inner",title:"Внутренняя резьба метчиком: пошагово",cat:"Практика",mins:7,sum:"Сверло, фаска, СОЖ, техника захода и реверса, глухие отверстия и контроль — рабочая последовательность без сломанных метчиков.",body:[
+{h:"1. Диаметр отверстия",html:"<p>Стартовая точка — <b>D − P</b>: для M10×1.5 это 8.5 мм. Формула даёт достаточно полный профиль при приемлемом моменте. Для вязких материалов (нержавейка, медь) многие каталоги метчиков рекомендуют отверстие чуть больше — сверяйтесь с конкретным инструментом.</p>"},
+{h:"2. Фаска и глубина",html:"<ul><li>Фаска 45° на входе диаметром чуть больше отверстия — метчик заходит по центру.</li><li>В глухом отверстии сверлите глубже полезной резьбы на длину заходной части метчика плюс место для стружки. Иначе метчик упрётся в дно раньше, чем дойдёт виток.</li><li>Сверло должно быть острым: рваное дно отверстия — будущие проблемы с первой ниткой.</li></ul>"},
+{h:"3. СОЖ и реверс",html:"<p>СОЖ подают в отверстие перед заходом и добавляют по ходу дела. После каждых 1–2 оборотов вручную делайте <b>реверс на пол-оборота</b>: стружка ломается и выходит. На станке это делают машинные метчики с винтовой канавкой (глухие отверстия) или прямыми канавками (сквозные).</p>"},
+{h:"4. Заход без перекоса",html:"<p>Первые 2–3 оборота задают ось всей резьбы. Проверьте угольником или на глаз с двух сторон; плашку и метчик в начале можно направлять коротким направляющим хвостовиком или патроном сверлильного станка.</p>"},
+{h:"5. Контроль",html:"<p>Пробка-калибр или исправный болт должен проходить без усилия на всю глубину. Если резьба «тугая» только в начале — ищите задир на первых витках; если по всей длине — проверяйте шаг, диаметр сверла и износ метчика.</p>"}
+]},
+{id:"outer",title:"Наружная резьба: плашка и станок",cat:"Практика",mins:6,sum:"Диаметр стержня, фаска и техника плашки; чем токарный резец отличается от гребёнки и когда нужен чистовой проход.",body:[
+{h:"Заготовка под плашку",html:"<p>Стержень делают <b>чуть меньше номинального диаметра</b> — ориентир: меньше на 0,1–0,3 шага в зависимости от материала и плашки (для M10×1.5 стержень около 9,8 мм). Если оставить ровно 10 мм, металл будет выдавливаться и рвать витки.</p><p>На торце обязательна фаска 45° длиной около одного шага — она направляет плашку и формирует заход.</p>"},
+{h:"Работа плашкой",html:"<ul><li>Заход строго по оси, первые обороты — без усилия на вороток.</li><li>Реверс через каждые 1–2 оборота для ломания стружки.</li><li>СОЖ по материалу, особенно на нержавейке и титане.</li></ul>"},
+{h:"Токарный резец и гребёнка",html:"<p>На станке диаметр заготовки обычно равен номинальному наружному диаметру, а глубина врезания доводится проходами до корня профиля (ориентир для метрической наружной резьбы — диаметр минус примерно 1,3 шага, точное значение берите из профиля и допуска).</p><ul><li>Резец режет по одному профилю — гибче, медленнее.</li><li>Гребёнка режет весь профиль за проход — быстрее, жестче требования к станку и заточке.</li><li>Последний проход — на ту же глубину без добавки («выглаживание»).</li></ul>"},
+{h:"Контроль",html:"<p>Кольцо-калибр, гайка-образец и микрометр по среднему диаметру (через проволочки/ролики) дают реальную картину. Тугая гайка чаще означает завышенный средний диаметр, а не «недорезанный» профиль.</p>"}
+]},
+{id:"rolling",title:"Накатывание резьб: резьба без стружки",cat:"Способы",mins:5,sum:"Как пластическая деформация выдавливает профиль, где накатка выигрывает у нарезания и какие требования предъявляет к заготовке.",body:[
+{h:"Суть процесса",html:"<p>Заготовка прижимается между роликами с резьбовым профилем и прокатывается: металл выдавливается из впадин во витки. Объём почти сохраняется, поэтому диаметр заготовки берут близким к <b>среднему диаметру резьбы</b> с поправкой на профиль роликов.</p>"},
+{h:"Почему это крепче",html:"<ul><li>Волокна металла не перерезаются, а огибают профиль — витки прочнее на усталость.</li><li>Поверхностный слой наклёпан, поверхность гладкая, смазка держится лучше.</li><li>Нет стружки — машинам не нужен конвейер уборки и СОЖ в зону резания в том же объёме.</li></ul>"},
+{h:"Ограничения",html:"<ul><li>Материал должен быть достаточно пластичным: мягкие стали, алюминий, медь. Закалённые и хрупкие материалы катке не поддаются.</li><li>Диаметр и чистота заготовки критичны: ошибка в сотые даёт неполный профиль или завышенный диаметр.</li><li>Внутренние глухие резьбы накатыванием не делают; в основном это наружные резьбы на валах и крепёжных деталях.</li></ul>"},
+{h:"Где встречается",html:"<p>Массовые болты и винты, валы и шпильки, резьбы на деталях холодной высадки. Если видите одинаковые блестящие болты с идеальной резьбой — почти наверняка это накатка, а не нарезание.</p>"}
+]},
+{id:"mill",title:"Резьбофрезерование на ЧПУ",cat:"ЧПУ",mins:6,sum:"Винтовая интерполяция G2/G3: одна фреза для многих диаметров, глухие отверстия без реверса и что при этом задаёт CAM.",body:[
+{h:"Как движется инструмент",html:"<p>Фреза идёт по спирали внутри предварительно просверленного отверстия: полный оборот по окружности (G2/G3) плюс опускание на один шаг. Траекторию и коррекцию на диаметр фрезы считает CAM или постпроцессор.</p>"},
+{h:"Сильные стороны",html:"<ul><li>Один инструмент нарезает левую и правую резьбы разных диаметров с одним шагом.</li><li>Не нужен реверс шпинделя и синхронизация — поломка фрезы не заклинивает в детали как метчик.</li><li>Прерывистые поверхности, шпоночные пазы на входе, крупные и глубокие резьбы переносятся спокойнее.</li><li>Глухое отверстие: фреза не требует выхода как метчик с хвостовиком.</li></ul>"},
+{h:"Ограничения",html:"<ul><li>Фреза под конкретный шаг стоит денег; универсальные фрезы с переменным шагом существуют, но дороже.</li><li>Мелкие резьбы (M3–M6) метчиком обычно быстрее и проще.</li><li>Программа без CAM пишется дольше — пользуйтесь генератором во вкладке <b>ЧПУ</b> как типовой схемой и проверяйте траекторию в графике стойки.</li></ul>"},
+{h:"Отверстие перед фрезерованием",html:"<p>Фреза режет от меньшего диаметра к большему, поэтому отверстие сверлят примерно как под метчик (D − P — отправная точка). Точный стартовый диаметр и припуски по виткам задаёт изготовитель фрезы: перебор по материалу на первом обороте — частая причина выкрашивания кромок.</p>"}
+]},
+{id:"lathe",title:"Токарная резьба на ЧПУ: G32, G92, G76",cat:"ЧПУ",mins:6,sum:"Один проход, цикл и многопроходная нарезка: что входит в G76, зачем чистовой проход и почему подача равна шагу.",body:[
+{h:"Почему F равна шагу",html:"<p>На токарном станке резец движется вдоль оси синхронно с вращением шпинделя. За один оборот инструмент обязан сместиться ровно на шаг резьбы — иначе профиль «поплывёт». Поэтому в резьбовых циклах <b>F — это шаг</b>, а не обычная подача.</p>"},
+{h:"G32 — один проход",html:"<p>Базовая команда: проход на заданной глубине, отвод, возврат, повтор на следующей глубине вручную в программе. Максимально прозрачно и полезно для понимания, но программу приходится писать проходами.</p>"},
+{h:"G92 — резьбовой цикл",html:"<p>Одна строка задаёт корневой диаметр X, длину Z и шаг F; стойка сама прорезает несколько проходов с уменьшающейся глубиной и возвращает резец. Повтор той же строки даёт чистовой проход без добавки глубины.</p>"},
+{h:"G76 — многопроходная резьба",html:"<p>Две строки: первая — параметры проходов (глубина за проход, чистовой проход, угол/фаска выхода), вторая — размеры и шаг. Стойка распределяет глубину между проходами и снимает больше материала меньшими срезами ближе к корню — так режут крупные шаги и твёрдые материалы.</p><p>Синтаксис строк G76 различается у Fanuc, Haas и Siemens — значения в нашем генераторе следует сверять с руководством вашей стойки.</p>"},
+{h:"Практические замечания",html:"<ul><li>Шпиндель должен плавно держать обороты: «плавающая» частота даёт погрешность шага на длинных резьбах.</li><li>Заход и выход планируйте с запасом: канавка для выхода резца в упор или свободный выбег в конце.</li><li>Последний проход на той же глубине обязателен — он снимает упругие отгибы резца и детали.</li></ul>"}
+]},
+{id:"defects",title:"Брак при нарезке: рваная и тугая резьба",cat:"Ошибки",mins:6,sum:"Диагностика по симптомам: задиры, срыв витков, сломанный метчик и тугой ход — причина почти всегда находится до инструмента.",body:[
+{h:"Рваная, «рваная как пила» поверхность",html:"<ul><li>Самая частая причина — <b>сухо и тупой инструмент</b>: вместо резания кромка рвёт металл.</li><li>Вязкий материал (нержавейка, медь) без СОЖ налипает и тянет профиль.</li><li>Слишком большие обороты на ручном/машинном метчике по стали без СОЖ дают тот же эффект.</li></ul><p>Лечение: острый инструмент, СОЖ по материалу, меньшая скорость.</p>"},
+{h:"Тугой ход по всей длине",html:"<ul><li>Отверстие меньше нормы: сверло «на размер меньше» или тупое сверло раздуло и разбило отверстие наружу, а метчик режет избыток.</li><li>Не тот шаг метчика или плашки — проверьте маркировку.</li><li>Забитые стружкой канавки: нет реверса и выхода инструмента.</li></ul>"},
+{h:"Срыв витков и сколы на входе",html:"<p>Обычно это перекос захода или отсутствие фаски: первые витки принимают нагрузку вбок и мнутся. На стержне добавляется причина «диаметр заготовки равен номинальному» — плашке некуда девать металл.</p>"},
+{h:"Сломанный метчик в детали",html:"<p>99% случаев — момент превысил прочность: маленькое отверстие, сухая стружка, работа без реверса на глубину. Спасение в порядке возрастания боли для производства: выкрутить экстрактором по канавкам, раздробить и вымыть, электроэрозионная операция. Дешевле не доводить: запас по моменту даёт чуть большее отверстие и СОЖ.</p>"},
+{h:"Быстрая проверка перед переделкой",html:"<ul><li>Измерьте фактический диаметр сверла микрометром — маркировка врёт после переточек.</li><li>Проверьте шаг метчика/плашки по маркировке и шаблоном.</li><li>Сделайте пробную резьбу в обрезке того же материала и разрежьте вдоль: профиль виден сразу.</li></ul>"}
+]}
+];
+let artCat="Все",currentArticle=null;
+function renderArtCats(){let cats=["Все",...new Set(ARTICLES.map(a=>a.cat))];$("artCats").innerHTML=cats.map(c=>`<button class="chip ${c===artCat?"active":""}" data-artcat="${c}">${c}</button>`).join("")}
+function renderArticles(){let q=norm($("artSearch").value);let rows=ARTICLES.filter(a=>(artCat==="Все"||a.cat===artCat)&&(!q||norm(a.title+" "+a.sum).includes(q)));$("artList").innerHTML=rows.map(a=>`<button class="tile" data-art="${a.id}"><span class="catbadge">${a.cat}</span>${readArticles.includes(a.id)?'<span class="readbadge">✓ прочитано</span>':""}<strong>${a.title}</strong><span>${a.sum}</span><div class="small muted" style="margin-top:6px">⏱ ${a.mins} мин чтения</div></button>`).join("")||'<div class="empty">Статьи не найдены. Измените запрос или категорию.</div>';$("artProgTxt").textContent="Прочитано: "+readArticles.length+" из "+ARTICLES.length+" статей."}
+function openArticle(id){let a=ARTICLES.find(x=>x.id===id);if(!a)return;currentArticle=a;if(!readArticles.includes(id)){readArticles.push(id);localStorage.setItem("rezbaRead",JSON.stringify(readArticles))}$("artReaderCat").textContent=a.cat+" · "+a.mins+" мин";$("artReaderTitle").textContent=a.title;$("artReaderMeta").textContent=a.sum;$("artContent").innerHTML=a.body.map((s,i)=>`<details ${i===0?"open":""}><summary>${s.h}</summary>${s.html}</details>`).join("");$("artReader").classList.remove("hidden");$("artProg").style.width="0%";renderArticles();if($("artReader").scrollIntoView)try{$("artReader").scrollIntoView({behavior:"smooth"})}catch(e){}}
+$("artClose").addEventListener("click",()=>{$("artReader").classList.add("hidden");$("artProg").style.width="0%"});
+$("artSearch").addEventListener("input",renderArticles);
+document.addEventListener("click",e=>{let c=e.target.closest("[data-artcat]");if(c){artCat=c.dataset.artcat;renderArtCats();renderArticles();return}let a=e.target.closest("[data-art]");if(a){openArticle(a.dataset.art)}});
+window.addEventListener("scroll",()=>{let r=$("artReader");if(!r||r.classList.contains("hidden"))return;let rect=r.getBoundingClientRect();let total=r.offsetHeight-innerHeight;let done=Math.min(1,Math.max(0,-rect.top/Math.max(total,1)));$("artProg").style.width=(done*100).toFixed(0)+"%"},{passive:true});
+const RULES=[
+{g:"Подготовка",items:[
+["r1","Определите материал и тип резьбы (сквозная/глухая, внутренняя/наружная) до выбора инструмента."],
+["r2","Проверьте диаметр сверла микрометром и остроту метчика/плашки — тупой инструмент рвёт резьбу."],
+["r3","Сделайте фаску ~45° на входе отверстия или стержня: заход пойдёт ровно, первые витки не сомнутся."],
+["r4","В глухом отверстии сверлите глубже полезной резьбы: запас на заходную часть метчика и выход стружки."],
+["r5","Надёжно закрепите деталь и проверьте соосность на первых оборотах — перекос в начале не исправляется."]]},
+{g:"Нарезание",items:[
+["r6","Подберите СОЖ под материал: сталь — с EP-присадками, нержавейка и титан — обильную подачу, чугун — часто сухую или воздухом."],
+["r7","Первые 2–3 оборота ведите строго по оси. Сила на воротке метчику не помогает — он сам тянет по шагу."],
+["r8","Регулярный реверс на пол-оборота–оборот ломает стружку и выводит её из канавок."],
+["r9","Ход резко потяжелел — стоп: выкрутите инструмент, очистите канавки, проверьте СОЖ и диаметр. Не ломайте метчик силой."],
+["r10","Для глухих резьб на станке берите метчик с винтовой канавкой, для сквозных — с прямыми канавками."]]},
+{g:"После нарезания",items:[
+["r11","Удалите стружку и СОЖ из глухих отверстий (продувка, магнит), иначе следующая деталь встанет с перекосом."],
+["r12","Проверьте пробкой-калибром или заведомо исправным болтом/гайкой — без усилия, на всю полезную глубину."],
+["r13","Осмотрите первые витки: задиры на входе означают перекос или неверный диаметр отверстия."],
+["r14","Запишите связку «материал — инструмент — сверло — СОЖ», которая сработала. Это ваш цеховой стандарт."]]}
+];
+let rulesDone=new Set(JSON.parse(localStorage.getItem("rezbaRules")||"[]"));
+function renderRules(){let total=0;$("rulesList").innerHTML=RULES.map(gr=>`<h3 style="margin-top:13px">${gr.g}</h3>`+gr.items.map(it=>{total++;return `<label class="checkitem ${rulesDone.has(it[0])?"done":""}"><input type="checkbox" data-rule="${it[0]}" ${rulesDone.has(it[0])?"checked":""}><span>${it[1]}</span></label>`}).join("")).join("");let done=rulesDone.size;$("rulesBar").style.width=(total?done/total*100:0)+"%";$("rulesProg").textContent="Отмечено "+done+" из "+total+" пунктов."+(done===total?" Чек-лист выполнен полностью — можно работать.":"")}
+$("rulesList").addEventListener("change",e=>{let id=e.target.dataset.rule;if(!id)return;if(e.target.checked)rulesDone.add(id);else rulesDone.delete(id);localStorage.setItem("rezbaRules",JSON.stringify([...rulesDone]));renderRules();if(rulesDone.size===14)toast("Чек-лист выполнен полностью ✓")});
+$("rulesReset").addEventListener("click",()=>{rulesDone.clear();localStorage.removeItem("rezbaRules");renderRules();toast("Отметки чек-листа сброшены")});
+const QUIZ=[
+{q:"Сверло под метчик M10×1,5 по базовой формуле D − P — это…",o:["9,0 мм","8,5 мм","8,0 мм"],a:1,e:"10 − 1,5 = 8,5 мм. Формула D−P — отправная точка; для конкретного материала отверстие может корректироваться по каталогу метчика."},
+{q:"Зачем фаска 45° на входе отверстия перед нарезанием?",o:["Чтобы резьба была короче","Чтобы метчик зашёл соосно и первые витки не мялись","Просто для красоты","Чтобы не нужна была СОЖ"],a:1,e:"Фаска направляет заходную часть метчика по оси и защищает первые витки от смятия."},
+{q:"Накатывание резьбы отличается от нарезания тем, что…",o:["Профиль выдавливается пластически, без снятия стружки","Нужна пара метчиков","Резьба получается конической","Материал обязательно закалён"],a:0,e:"Накатка перераспределяет металл роликами: прочность витков выше, но материал должен быть пластичным, а диаметр заготовки — точным."},
+{q:"Нержавеющая сталь при нарезании склонна к наклёпу. Что вредно больше всего?",o:["Обильная СОЖ","Работа инструментом «на месте» без подачи и с остановками","Острый метчик","Реверс для ломания стружки"],a:1,e:"Паузы и трение без резания наклёпывают поверхность, после чего метчик уже не режет, а рвёт. Либо подача с резанием, либо выход инструмента."},
+{q:"В глухом (несквозном) отверстии сверлят глубже полезной резьбы, потому что…",o:["Так красивее","Нужны заходная часть метчика и место для стружки","Метчик потом легче выкрутить","Чтобы резьба была длиннее номинальной"],a:1,e:"Полезный профиль начинается не сразу: заходная часть метчика идёт без полного профиля, плюс стружке нужно место. Дно без запаса = неполные витки в конце."},
+{q:"В цикле жёсткого нарезания G84 подача F обычно задаётся как…",o:["Миллиметры в минуту пополам от шага","Шаг × обороты шпинделя","Глубина ÷ 2","Произвольно, стойка сама посчитает"],a:1,e:"При синхронизированном жёстком нарезании за один оборот метчик продвигается на один шаг, поэтому минутная подача = шаг (мм/об) × обороты (об/мин)."}
+];
+let quiz={order:[],i:0,score:0,answered:false};
+function startQuiz(){quiz.order=QUIZ.map((_,i)=>i).sort(()=>Math.random()-0.5);quiz.i=0;quiz.score=0;quiz.answered=false;renderQuiz()}
+function renderQuiz(){let box=$("quizBox");if(quiz.i>=quiz.order.length){let done=quiz.order.length;box.innerHTML=`<div class="scorebig">Ваш результат: ${quiz.score} из ${done}</div><p class="muted">${quiz.score===done?"Отличная база — можно смело идти к генератору ЧПУ во вкладке «ЧПУ».":quiz.score>=4?"Хорошо. Загляните в статьи про брак и способы — там детали, которые ловят на практике.":"Повторите чек-лист выше и откройте статьи — тест можно пройти заново в любой момент."}</p><button class="primary" data-qrestart>Пройти ещё раз (новые вопросы по порядку)</button>`;return}let q=QUIZ[quiz.order[quiz.i]];box.innerHTML=`<div class="row" style="justify-content:space-between"><span class="muted small">Вопрос ${quiz.i+1} из ${quiz.order.length} · верно: ${quiz.score}</span><span class="catbadge">тест</span></div><h3 style="margin-top:8px">${q.q}</h3>`+q.o.map((o,ix)=>`<button class="opt" data-qopt="${ix}" ${quiz.answered?"disabled":""}>${"АБВГ"[ix]}. ${o}</button>`).join("")+`<div id="qExpl"></div>`;if(quiz.answered){let last=quiz.last;let opts=box.querySelectorAll("[data-qopt]");opts[q.a].classList.add("correct");if(last!==q.a)opts[last].classList.add("wrong");$("qExpl").innerHTML=`<div class="expl"><b>${last===q.a?"Верно. ":"Не совсем. "}</b>${q.e}</div><div class="actions"><button class="primary" data-qnext>${quiz.i+1<quiz.order.length?"Следующий вопрос":"Показать результат"}</button></div>`}}
+document.addEventListener("click",e=>{let o=e.target.closest("[data-qopt]");if(o&&!quiz.answered){let ix=+o.dataset.qopt,q=QUIZ[quiz.order[quiz.i]];quiz.answered=true;quiz.last=ix;if(ix===q.a)quiz.score++;renderQuiz();return}if(e.target.closest("[data-qnext]")){quiz.i++;quiz.answered=false;quiz.last=null;renderQuiz();try{window.scrollTo(0,document.body.scrollHeight)}catch(e){}return}if(e.target.closest("[data-qrestart]")){startQuiz();toast("Тест начался заново")}} );
 if(localStorage.getItem("rezbaTheme")==="dark"){$("theme").click()}
-renderCatalog();renderPipes();renderClear();renderFav();calculate();
+/* === Генератор программ ЧПУ === */
+let progLines=[],progText="",cncSel=0;
+function f3(x){let v=Math.abs(x)<0.0005?0:Number(x);return v.toFixed(3)}
+function metalById(id){return METALS.find(m=>m.id===id)}
+function suggestedRpm(){let m=metalById($("cncMat").value);if(!m)return 0;let D=parseFloat($("cncD").value),td=parseFloat($("cncToolD").value);let tool=($("cncType").value==="mill"&&td>0)?td:D;if(!(tool>0))return 0;let v=(m.speed[0]+m.speed[1])/2;return Math.max(10,Math.round(1000*v/(Math.PI*tool)))}
+function applyMatSpeed(){let s=suggestedRpm();if(s)$("cncRpm").value=s}
+function buildProgram(){
+let type=$("cncType").value,D=parseFloat($("cncD").value),P=parseFloat($("cncP").value),depth=parseFloat($("cncDepth").value),rpm=Math.round(parseFloat($("cncRpm").value||0)),td=parseFloat($("cncToolD").value),R=parseFloat($("cncR").value||3),note="";
+if(!(D>0&&P>0&&P<D&&depth>0&&rpm>0))return{lines:[],note:"Проверьте исходные данные: нужны D > шага > 0, глубина больше нуля и обороты больше нуля. Программа не построена."};
+let dn=n(D),pn=n(P),feed=P*rpm;
+if(type==="tap"){let safe=Math.max(R+5,10);return{note:"G84: глубина Z — до дна хода метчика. Полный профиль заканчивается выше дна на длину заходной части (обычно 2–5 шагов — см. каталог метчика). F посчитана как шаг × обороты = "+n(feed)+" мм/мин.",lines:[
+["%","Начало программы."],
+[`O1001 (M${dn}x${pn} G84 RIGID TAP)`,"Заголовок: резьба M"+dn+"×"+pn+", цикл жёсткого нарезания G84."],
+["G21 G17 G40 G80 G90","G21 — миллиметры, G17 — плоскость XY, отмена коррекций и циклов, абсолютные координаты."],
+[`G0 G54 X0 Y0 S${rpm} M3`,"Быстрый выход в центр отверстия, включение шпинделя на заданных оборотах с синхронизацией (для жёсткого нарезания)."],
+[`G0 Z${f3(safe)} M8`,"Подвод к безопасной плоскости и включение СОЖ."],
+[`G84 Z-${f3(depth)} R${f3(R)} F${f3(feed)}`,"Цикл нарезания: метчик идёт на глубину, на дне автоматически реверсирует и выходит. F"+f3(feed)+" = шаг "+pn+" × "+rpm+" об/мин — на каждый оборот ровно один шаг."],
+["G80","Отмена цикла."],
+[`G0 Z${f3(safe+10)}`,"Отвод на безопасную высоту."],
+["M5","Останов шпинделя."],
+["M30","Конец программы, возврат в начало."],
+["%","Конец текста программы."]]}};
+if(type==="mill"){if(!(td>0&&td<D-P+0.001))return{lines:[],note:"Диаметр фрезы должен быть меньше диаметра отверстия под резьбу (примерно D − P = "+n(D-P)+" мм для M"+dn+"), иначе радиус орбиты не получится. Уменьшите Ø фрезы."};let orbit=(D-td)/2,turns=Math.max(1,Math.ceil(depth/P)),feedm=rpm*2*Math.PI*orbit,lines=[
+["%","Начало программы."],
+[`O1002 (M${dn}x${pn} THREAD MILL D${n(td)})`,"Заголовок резьбофрезерования внутренней резьбы M"+dn+"×"+pn+" фрезой Ø"+n(td)+" мм."],
+["G21 G17 G40 G80 G90","Миллиметры, плоскость XY, отмена коррекций/циклов, абсолютные координаты."],
+[`G0 G54 X${f3(orbit)} Y0 S${rpm} M3`,"Выход на радиус орбиты "+f3(orbit)+" мм от центра и старт шпинделя. Направление G2/G3 ниже — для праворукой фрезы и внутренней резьбы сверяйтесь с изготовителем фрезы."],
+["G0 Z3.000 M8","Подвод над отверстием и СОЖ."],
+[`G1 Z0 F${f3(Math.max(50,feedm*0.25))}`,"Лёгкий заход к верхней кромке отверстия на пониженной подаче."],
+];for(let i=1;i<=turns;i++){let z=Math.min(depth,i*P);lines.push([`G3 X${f3(orbit)} Y0 I-${f3(orbit)} J0 Z-${f3(z)} F${f3(feedm)}`,(i===1?"Первый полный оборот: фреза опускается ровно на один шаг ("+pn+" мм) за оборот — спираль и есть профиль резьбы.":"Оборот "+i+": спираль продолжается вниз на один шаг за оборот.")])}lines.push([`G3 X${f3(orbit)} Y0 I-${f3(orbit)} J0 Z-${f3(depth)} F${f3(feedm)}`,"Чистовой оборот на той же глубине без опускания — снимает упругие отгибы и даёт чистый профиль."],
+["G0 Z10.000","Подъём из отверстия. В рабочей CAM-программе на этом месте стоит заход/выход по дуге с коррекцией — сверяйтесь с постпроцессором."],
+["G0 X0 Y0","Возврат в центр детали."],
+["M5","Останов шпинделя."],["M30","Конец программы."],["%","Конец текста программы."]);return{note:"Типовая схема одного отверстия. Радиус орбиты = (D − Øфрезы)/2 = "+f3(orbit)+" мм; отверстие перед фрезерованием сверлится примерно под метчик (здесь "+n(D-P)+" мм) — точный стартовый диаметр даёт изготовитель фрезы. F="+f3(feedm)+" мм/мин — окружная подача на оборот шпинделя, проверьте по каталогу фрезы.",lines:lines}}
+let root=D-1.3*P;
+if(type==="g92"){return{note:"Принято: Z0 на торце детали, резьба уходит в минус, X — корневой диаметр. Корень посчитан ориентировочно как D − 1,3P = "+n(root)+" мм; точное значение берите из профиля резьбы и допуска. Повторная строка G92 — чистовой проход на ту же глубину.",lines:[
+["%","Начало программы."],
+[`O2001 (EXT M${dn}x${pn} G92)`,"Заголовок: наружная токарная резьба M"+dn+"×"+pn+", цикл G92."],
+["G21 G18 G40 G80","Миллиметры, плоскость ZX (токарная), отмена коррекций и циклов."],
+[`G50 S${Math.max(rpm*2,1000)}`,"Ограничение максимальных оборотов шпинделя для токарной обработки."],
+[`G97 S${rpm} M3`,"Постоянные обороты "+rpm+" об/мин, старт шпинделя."],
+[`G0 X${f3(D+2)}`,"Подвод резца чуть выше наружного диаметра."],
+["G0 Z2.000 M8","Подвод к торцу с запасом 2 мм и включение СОЖ."],
+[`G92 X${f3(root)} Z-${f3(depth)} F${f3(P)}`,"Резьбовой цикл: стойка сама делает проходы к корневому диаметру "+f3(root)+" мм на длину "+f3(depth)+" мм. F = шаг "+pn+" мм на оборот — иначе профиль поплывёт."],
+[`G92 X${f3(root)} Z-${f3(depth)} F${f3(P)}`,"Повтор того же прохода без добавки глубины — выглаживание после упругого отгиба резца и детали."],
+[`G0 X${f3(D+5)} Z5.000`,"Отвод резца от детали."],
+["M5","Останов шпинделя."],["M30","Конец программы."],["%","Конец текста программы."]]}};
+let h=Math.round(0.65*P*1000),q=Math.max(100,Math.round(P*250));return{note:"G76 распределяет глубину между проходами. Значения P и Q в строке размеров на Fanuc задаются в микронах: высота профиля здесь "+h+" мкм, минимальный срез Q"+q+" мкм. Синтаксис первой строки G76 зависит от модели стойки — сверьте с руководством перед запуском.",lines:[
+["%","Начало программы."],
+[`O2002 (EXT M${dn}x${pn} G76)`,"Заголовок: наружная резьба M"+dn+"×"+pn+", многопроходный цикл G76."],
+["G21 G18 G40 G80","Миллиметры, плоскость ZX, отмена коррекций и циклов."],
+[`G50 S${Math.max(rpm*2,1000)}`,"Ограничение максимальных оборотов токарного шпинделя."],
+[`G97 S${rpm} M3`,"Постоянные обороты "+rpm+" об/мин, старт шпинделя."],
+[`G0 X${f3(D+2)} Z2.000 M8`,"Исходная точка перед циклом: выше диаметра, у торца, СОЖ включена."],
+["G76 P010060 Q150 R0.100","Строка параметров Fanuc G76: чистовые проходы, угол профиля, минимальный срез Q150 (мкм) и припуск R. Точный синтаксис зависит от стойки."],
+[`G76 X${f3(root)} Z-${f3(depth)} R${f3(P)} P${h} Q${q} F${f3(P)}`,"Строка размеров: корень "+f3(root)+" мм, длина "+f3(depth)+" мм, выходная фаска R на один шаг, высота профиля P"+h+" мкм, шаг F"+pn+". Стойка сама распределит проходы от большего среза к меньшему."],
+[`G0 X${f3(D+5)} Z5.000`,"Отвод резца."],
+["M5","Останов шпинделя."],["M30","Конец программы."],["%","Конец текста программы."]]}};
+function renderCNC(){let built=buildProgram();progLines=built.lines;progText=progLines.map(l=>l[0]).join("\n");$("cncToolWrap").hidden=$("cncType").value!=="mill";$("cncRWrap").hidden=$("cncType").value!=="tap";let m=metalById($("cncMat").value);$("cncHint").textContent=m?("Материал «"+m.name+"»: справочная скорость нарезания "+m.speed[0]+"–"+m.speed[1]+" м/мин даёт около "+suggestedRpm()+" об/мин для выбранного инструмента. Это стартовая подсказка — проверяйте по каталогу метчика/фрезы."):"Выберите материал в списке выше, и приложение подскажет обороты из справочника металлов.";$("cncNote").textContent=built.note;$("cncCode").innerHTML=progLines.length?progLines.map((l,i)=>`<button class="codeline ${i===cncSel?"selected":""}" data-line="${i}">${l[0]}</button>`).join(""):'<div style="color:#f2b8b8;padding:10px">Программа не построена — см. подсказку ниже.</div>';$("cncExpl").textContent=progLines.length?progLines[Math.min(cncSel,progLines.length-1)][1]:"Исправьте параметры выше.";if(cncSel>=progLines.length)cncSel=0}
+function copyText(txt,okMsg){function done(){toast(okMsg)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,()=>{fallback()})}else fallback();function fallback(){let ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch(e){toast("Не удалось скопировать — выделите текст программы вручную")}ta.remove()}}
+$("cncCopy").addEventListener("click",()=>{if(progText)copyText(progText,"Программа скопирована в буфер обмена ✓");else toast("Сначала постройте программу")});
+$("cncDownload").addEventListener("click",()=>{if(!progText){toast("Сначала постройте программу");return}let blob=new Blob([progText],{type:"text/plain"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="rezba_"+$("cncType").value+".nc";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);toast("Файл программы отправлен на скачивание")});
+document.addEventListener("click",e=>{let b=e.target.closest("[data-line]");if(!b)return;cncSel=+b.dataset.line;document.querySelectorAll(".codeline").forEach((el,i)=>el.classList.toggle("selected",i===cncSel));$("cncExpl").textContent=progLines[cncSel]?progLines[cncSel][1]:""});
+["cncType","cncD","cncP","cncDepth","cncToolD","cncRpm","cncR"].forEach(id=>{$(id).addEventListener("input",()=>{if($("cncMat").value&&(id==="cncD"||id==="cncToolD"))applyMatSpeed();cncSel=0;renderCNC()});$(id).addEventListener("change",()=>{cncSel=0;renderCNC()})});
+$("cncMat").innerHTML='<option value="0">Вручную — не подсказывать</option>'+METALS.map(m=>`<option value="${m.id}">${m.name} (${m.speed[0]}–${m.speed[1]} м/мин)</option>`).join("");
+$("cncMat").addEventListener("change",()=>{applyMatSpeed();cncSel=0;renderCNC()});
+renderCatalog();renderPipes();renderClear();renderFav();calculate();renderMetalGroups();renderMetals();renderArtCats();renderArticles();renderRules();startQuiz();renderCNC();
 </script></body></html>
