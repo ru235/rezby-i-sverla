@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Резьбы PRO — справочник резьб, сверл и программ ЧПУ для Android</title>
+<meta name="description" content="Офлайн-приложение Резьбы PRO: метрические, дюймовые и трубные резьбы, калькулятор сверла под метчик, статьи о нарезке, справочник металлов, правила, анимация и генератор программ ЧПУ. Интерфейс на русском, английском, испанском и китайском.">
+<link rel="icon" href="icon.png">
+<style>
+:root{--bg:#eef2f5;--surface:#fff;--ink:#172635;--muted:#5c7182;--line:#dce4e9;--accent:#087b91;--accent2:#dff4f5;--navy:#101d2a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent)}
+header{position:sticky;top:0;z-index:10;background:#101d2af2;backdrop-filter:blur(6px)}
+.nav{max-width:1080px;margin:auto;display:flex;gap:18px;align-items:center;padding:12px 18px;overflow:auto;white-space:nowrap}
+.nav b{color:#fff;margin-right:auto}.nav a{color:#c5d6df;text-decoration:none;font-size:14px;font-weight:650}
+.nav a:hover{color:#fff}
+.hero{background:linear-gradient(130deg,#101d2a,#174b5b);color:#fff;padding:56px 20px 48px;text-align:center}
+.hero img{width:128px;height:128px;border-radius:28px;box-shadow:0 14px 40px #0008}
+.hero h1{font-size:clamp(28px,5vw,44px);margin:18px 0 8px;line-height:1.1}
+.hero p{color:#c5d6df;max-width:680px;margin:0 auto 22px}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:750;border-radius:12px;padding:13px 22px;margin:4px}
+.btn.ghost{background:#ffffff14;border:1px solid #ffffff55;color:#fff}
+main{max-width:1080px;margin:auto;padding:26px 16px 20px}
+section{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;margin:16px 0}
+h2{margin:0 0 10px;font-size:22px}h3{margin:16px 0 6px;font-size:16px}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:14px}
+.card{border:1px solid var(--line);border-radius:13px;padding:16px;background:#f8fafb}
+.card b{display:block;margin-bottom:5px}.card span{color:var(--muted);font-size:14px}
+.row{display:flex;gap:12px;flex-wrap:wrap}.field{flex:1;min-width:160px}
+label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px}
+input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px}
+.result{font-size:24px;font-weight:800;color:var(--accent)}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:10px}
+table{width:100%;border-collapse:collapse;min-width:560px;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{background:#f4f7f9;color:var(--muted);font-size:12px}
+ul{margin:6px 0;padding-left:20px}li{margin:5px 0}
+.code{background:#122331;color:#d9f2f5;border-radius:12px;padding:16px;font-family:ui-monospace,Consolas,monospace;font-size:13px;overflow:auto;white-space:pre}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:26px 16px 40px}
+.tag{display:inline-block;background:var(--accent2);color:var(--accent);border-radius:999px;padding:3px 11px;font-size:12px;font-weight:700;margin:2px}
+@media(max-width:640px){.hero{padding:38px 16px 32px}}
+</style></head>
+<body>
+<header><nav class="nav"><b>⚙️ РЕЗЬБЫ PRO</b><a href="#calc">Калькулятор</a><a href="#threads">Резьбы</a><a href="#articles">Статьи</a><a href="#metals">Металлы</a><a href="#rules">Правила</a><a href="#cnc">ЧПУ</a><a href="#download">Скачать</a></nav></header>
+
+<div class="hero">
+<img src="icon.png" alt="Иконка приложения Резьбы PRO">
+<h1>Резьбы PRO — справочник механика в телефоне</h1>
+<p>Метрические, дюймовые и трубные резьбы, подбор сверла под метчик, отверстия с зазором, статьи о способах нарезки, справочник металлов, правила, анимация и генератор программ для ЧПУ. Работает офлайн, интерфейсы на русском, английском, испанском и китайском.</p>
+<a class="btn" href="https://github.com/ru235/rezby-i-sverla/releases/latest/download/app-v2-debug.apk">⬇ Скачать APK для Android</a>
+<a class="btn ghost" href="https://github.com/ru235/rezby-i-sverla">Код на GitHub</a>
+<div style="margin-top:12px"><span class="tag">Android 6.0+</span><span class="tag">≈48 КБ</span><span class="tag">Без интернета и регистрации</span></div>
+</div>
+
+<main>
+<section><h2>Что умеет приложение</h2>
+<div class="grid">
+<div class="card"><b>📚 Каталог резьб</b><span>Метрика ГОСТ/ISO/DIN (основные и мелкие шаги), UNC/UNF до 1″, трубные G, R/Rc и NPT. Клик по строке открывает карточку размера.</span></div>
+<div class="card"><b>🧮 Калькулятор сверла</b><span>Диаметр под метчик по формуле D − P, оценка внутреннего диаметра, перевод дюймы ↔ миллиметры.</span></div>
+<div class="card"><b>🕳 Отверстия с зазором</b><span>Под болты M3–M30: плотный, нормальный и свободный варианты.</span></div>
+<div class="card"><b>📖 Статьи</b><span>Способы нарезки: метчик и плашка, токарный резец, резьбофрезерование, накатывание. Разбор брака и пошаговая практика.</span></div>
+<div class="card"><b>🧱 Справочник металлов</b><span>Обрабатываемость, скорости нарезания, СОЖ и риски для стали, нержавейки, алюминия, меди, латуни, чугуна, титана.</span></div>
+<div class="card"><b>✅ Правила и тест</b><span>Интерактивный чек-лист нарезания с сохранением прогресса и мини-тест с пояснениями.</span></div>
+<div class="card"><b>🎞 Анимация</b><span>Метчик, плашка, токарный резец и накатные ролики в движении: этапы, реверс, стружка, скорость.</span></div>
+<div class="card"><b>💻 Программы ЧПУ</b><span>Генератор G84, резьбофрезы G2/G3, токарных G92/G76 с построчными пояснениями, копированием и скачиванием .nc.</span></div>
+</div></section>
+
+<section id="calc"><h2>Попробуйте сейчас: сверло под метчик</h2>
+<p class="muted">Мини-версия калькулятора из приложения. Расчёт по формуле D − P; для конкретного материала уточняйте по таблице вашего метчика — в приложении есть справочник металлов с подсказками по отверстию.</p>
+<div class="row">
+<div class="field"><label>Номинальный диаметр D, мм</label><input id="d" type="number" step="0.1" value="10"></div>
+<div class="field"><label>Шаг резьбы P, мм</label><input id="p" type="number" step="0.05" value="1.5"></div>
+<div class="field"><label>Сверло под метчик, мм</label><input id="out" readonly class="result" value="8.5"></div>
+</div></section>
+
+<section id="threads"><h2>Популярные резьбы</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Резьба</th><th>Шаг / TPI</th><th>Сверло, ориентир</th><th>Система</th></tr></thead><tbody>
+<tr><td><b>M3</b></td><td>0.5</td><td>2.5 мм</td><td>Метрическая</td></tr>
+<tr><td><b>M6</b></td><td>1.0</td><td>5.0 мм</td><td>Метрическая</td></tr>
+<tr><td><b>M8</b></td><td>1.25</td><td>6.8 мм</td><td>Метрическая</td></tr>
+<tr><td><b>M10</b></td><td>1.5</td><td>8.5 мм</td><td>Метрическая</td></tr>
+<tr><td><b>M12</b></td><td>1.75</td><td>10.2 мм</td><td>Метрическая</td></tr>
+<tr><td><b>1/4-20 UNC</b></td><td>20 TPI</td><td>7/32″</td><td>Дюймовая</td></tr>
+<tr><td><b>G1/2</b></td><td>14 TPI</td><td>19.0 мм</td><td>Трубная BSPP</td></tr>
+<tr><td><b>1/2 NPT</b></td><td>14 TPI</td><td>17.9 мм</td><td>Трубная NPT</td></tr>
+</tbody></table></div>
+<p class="muted">Полный каталог (80+ метрических размеров, UNC/UNF до 1″, все трубные G/R/NPT), поиск и избранное — в приложении.</p></section>
+
+<section id="articles"><h2>Статьи о способах нарезки</h2>
+<ul>
+<li><b>Ручное нарезание</b> метчиком и плашкой: фаска, заход по оси, реверс для ломания стружки, СОЖ по материалу.</li>
+<li><b>Токарный станок</b>: резец и гребёнка, подача равна шагу, чистовой проход без добавки глубины.</li>
+<li><b>Резьбофрезерование</b>: винтовая интерполяция G2/G3, одна фреза — много диаметров, глухие отверстия без реверса.</li>
+<li><b>Накатывание</b>: профиль выдавливается без стружки — прочнее и быстрее для массовых деталей из пластичных материалов.</li>
+<li><b>Брак и его причины</b>: рваная и тугая резьба, сломанный метчик — диагностика по симптомам.</li>
+</ul></section>
+
+<section id="metals"><h2>Справочник металлов — кратко</h2>
+<ul>
+<li><b>Стали</b> — базовая формула D − P, СОЖ с EP-присадками.</li>
+<li><b>Нержавеющая (12Х18Н10Т)</b> — склонна к наклёпу и налипанию: острый специальный метчик, обильная СОЖ, без остановок «на месте».</li>
+<li><b>Алюминий</b> — полированные канавки метчика, частая очистка от вязкой стружки.</li>
+<li><b>Чугун</b> — часто насухо или воздухом; абразив изнашивает кромки.</li>
+<li><b>Титан ВТ6</b> — скорость на порядок ниже стали, обязательное обильное охлаждение.</li>
+</ul>
+<p class="muted">В приложении у каждого материала: обрабатываемость, диапазон скоростей нарезания, выбор инструмента и СОЖ, главный риск и совет.</p></section>
+
+<section id="rules"><h2>Основные правила нарезки</h2>
+<ol>
+<li>Сначала материал и отверстие: сверло по D − P и таблице инструмента, а не «на глаз».</li>
+<li>Фаска 45° на входе — заход строго по оси.</li>
+<li>СОЖ по материалу; реверс ломает стружку.</li>
+<li>Стало тяжело — стоп: выкрутить, очистить канавки, проверить диаметр. Не ломать метчик силой.</li>
+<li>Глубина с запасом под заходную часть и стружку; контроль пробкой без усилия.</li>
+</ol>
+<p class="muted">В приложении эти правила оформлены чек-листом с прогрессом и тестом для самопроверки.</p></section>
+
+<section id="cnc"><h2>Типичные программы ЧПУ</h2>
+<p>В приложении генератор строит программы под ваши D, шаг, глубину и обороты — с пояснением каждой строки:</p>
+<div class="code">G84 Z-20.000 R3.000 F477.000  (жёсткое нарезание, F = шаг × обороты)
+G92 X13.400 Z-25.000 F2.000    (токарный цикл, F = шаг)
+G76 ...                        (многопроходная резьба)
+G3 ... I-3.000 J0 Z-2.000      (резьбофреза, винтовая интерполяция)</div>
+<p class="muted">Перед запуском сверяйтесь с руководством вашей стойки (Fanuc/Haas/Siemens) и прогоняйте программу на холостом ходу.</p></section>
+
+<section id="download"><h2>Скачать приложение</h2>
+<p><a class="btn" href="https://github.com/ru235/rezby-i-sverla/releases/latest/download/app-v2-debug.apk">⬇ app-v2-debug.apk (версия 2.2)</a></p>
+<ul>
+<li>Android 6.0 и выше, размер — десятки килобайт, интернет не нужен.</li>
+<li>APK подписан debug-ключом: при установке Android попросит разрешить установку из этого источника — это нормально для вне-магазинной сборки.</li>
+<li>Версии 1.0 и 2.x имеют один package, поэтому новая версия ставится поверх старой.</li>
+<li>Все сборки и исходный код: <a href="https://github.com/ru235/rezby-i-sverla/releases">GitHub Releases</a>.</li>
+</ul></section>
+</main>
+<footer>РЕЗЬБЫ PRO · офлайн-справочник инженера · <a href="https://github.com/ru235/rezby-i-sverla">github.com/ru235/rezby-i-sverla</a></footer>
+<script>
+function calc(){var d=parseFloat(document.getElementById('d').value),p=parseFloat(document.getElementById('p').value);
+document.getElementById('out').value=(d>0&&p>0&&p<d)?(Math.round((d-p)*100)/100)+" мм":"—";}
+document.getElementById('d').addEventListener('input',calc);
+document.getElementById('p').addEventListener('input',calc);calc();
+</script>
+</body></html>

@@ -1,0 +1,27 @@
+<!-- Страница «Правила и ЧПУ» -->
+<h2>Основные правила нарезки резьб</h2>
+<ol>
+<li><b>Сначала материал и отверстие.</b> Сверло по D − P и таблице инструмента под ваш материал, а не «на глаз».</li>
+<li><b>Фаска на входе обязательна</b> (45°): первые витки заходят ровно и не мнутся.</li>
+<li><b>Заход по оси.</b> Первые обороты выравнивают инструмент; перекос в начале не исправить.</li>
+<li><b>СОЖ по материалу.</b> Сухая сталь и нержавейка «садятся» на метчик за несколько витков.</li>
+<li><b>Ломайте стружку реверсом</b> — пол-оборота назад после 1–2 оборотов вперёд.</li>
+<li><b>Тяжело идёт — стоп.</b> Выкрутить, очистить канавки, проверить диаметр и СОЖ.</li>
+<li><b>Глубина с запасом</b> под заходную часть метчика и выход стружки в глухих отверстиях.</li>
+<li><b>Контроль без усилия</b> пробкой или исправным болтом/гайкой на всю полезную глубину.</li>
+</ol>
+<p>В приложении эти правила — чек-лист с сохранением прогресса и мини-тест.</p>
+<h2>Типичные программы ЧПУ для резьб</h2>
+<table style="width:100%;border-collapse:collapse">
+<thead><tr><th style="text-align:left;padding:10px;border-bottom:2px solid #dce4e9">Стойка / инструмент</th><th style="text-align:left;padding:10px;border-bottom:2px solid #dce4e9">Код</th><th style="text-align:left;padding:10px;border-bottom:2px solid #dce4e9">Ключевой параметр</th></tr></thead>
+<tbody>
+<tr><td style="padding:9px 10px;border-bottom:1px solid #dce4e9">Fanuc, фрезерная</td><td style="padding:9px 10px;border-bottom:1px solid #dce4e9"><b>G84</b></td><td style="padding:9px 10px;border-bottom:1px solid #dce4e9">F = шаг × обороты</td></tr>
+<tr><td style="padding:9px 10px;border-bottom:1px solid #dce4e9">Fanuc, токарная</td><td style="padding:9px 10px;border-bottom:1px solid #dce4e9"><b>G32 / G92 / G76</b></td><td style="padding:9px 10px;border-bottom:1px solid #dce4e9">F = шаг (подача на оборот)</td></tr>
+<tr><td style="padding:9px 10px;border-bottom:1px solid #dce4e9">Haas</td><td style="padding:9px 10px;border-bottom:1px solid #dce4e9"><b>G84, G76</b></td><td style="padding:9px 10px;border-bottom:1px solid #dce4e9">F = шаг</td></tr>
+<tr><td style="padding:9px 10px;border-bottom:1px solid #dce4e9">Siemens</td><td style="padding:9px 10px;border-bottom:1px solid #dce4e9"><b>G33, CYCLE97</b></td><td style="padding:9px 10px;border-bottom:1px solid #dce4e9">Шаг в параметрах цикла</td></tr>
+<tr><td style="padding:9px 10px;border-bottom:1px solid #dce4e9">Резьбофреза, любая стойка</td><td style="padding:9px 10px;border-bottom:1px solid #dce4e9"><b>G2 / G3</b></td><td style="padding:9px 10px;border-bottom:1px solid #dce4e9">Подача вниз за оборот = шагу</td></tr>
+</tbody></table>
+<pre style="background:#122331;color:#d9f2f5;border-radius:12px;padding:16px;overflow:auto">G84 Z-20.000 R3.000 F477.000   (жёсткое нарезание)
+G92 X13.400 Z-25.000 F2.000     (токарный цикл)</pre>
+<p>Генератор программ с построчными пояснениями, копированием и скачиванием .nc — в приложении. Перед запуском сверяйтесь с руководством вашей стойки.</p>
+<p><a href="https://github.com/ru235/rezby-i-sverla/releases/latest/download/app-v2-debug.apk"><b>⬇ Скачать приложение Резьбы PRO</b></a></p>
